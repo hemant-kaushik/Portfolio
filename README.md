@@ -1,54 +1,33 @@
-# React + TypeScript + Vite
+# Hemant Kaushik — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Hemant Kaushik, Full-Stack + AI Engineer**.
 
-Currently, two official plugins are available:
+> 🚧 Being rebuilt in phases. See [`docs/plan.md`](docs/plan.md) for scope and status.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+Currently React + Vite + TypeScript + Tailwind v4 + Framer Motion. Migrating to **Next.js (App Router)** + MDX, deployed on **Vercel** (Phase 1).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev      # start dev server
+npm run lint     # lint
+npm run build    # type-check + production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Docs
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Doc | What it covers |
+|---|---|
+| [`docs/plan.md`](docs/plan.md) | Phases, decisions, status |
+| [`docs/architecture.md`](docs/architecture.md) | Folder structure, content layer, section registry |
+| [`docs/design-system.md`](docs/design-system.md) | Tokens, typography, components, motion |
+| [`docs/content-guide.md`](docs/content-guide.md) | Editing content, adding a project |
+| [`docs/features/`](docs/features/) | Per-phase `feature.md` + `keep-in-mind.md` |
+| [`CLAUDE.md`](CLAUDE.md) | Rules for AI-assisted development |
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+## Workflow
+
+Every phase is docs-first: create `docs/features/P-<n>-<slug>/` from the template, implement, then update `docs/plan.md`.
