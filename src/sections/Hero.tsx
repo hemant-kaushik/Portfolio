@@ -50,7 +50,7 @@ export function Hero() {
           </p>
 
           <div className='flex flex-wrap items-center gap-3'>
-            <Button href='/#experience'>
+            <Button href='/#work'>
               {copy.primaryCta}
               <FiArrowDown aria-hidden />
             </Button>

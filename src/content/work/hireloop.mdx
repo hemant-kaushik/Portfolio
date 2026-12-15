@@ -1,0 +1,109 @@
+export const meta = {
+  title: 'hireloop',
+  summary:
+    'A local-first job-search assistant: it finds hiring posts that fit you, drafts the email and sends only what you approve.',
+  kind: 'Side project',
+  role: 'Solo · design and build',
+  order: 4,
+  highlights: [
+    'Chrome extension captures LinkedIn hiring posts as you scroll',
+    'LLMs screen, score and draft; you approve every email',
+    'Gmail sending, reply tracking and follow-ups',
+    'Runs locally and free',
+  ],
+  stack: [
+    'TypeScript',
+    'React',
+    'Vite',
+    'Node.js',
+    'Express',
+    'SQLite',
+    'Zod',
+    'Chrome extension',
+    'Claude',
+    'Gemini',
+    'Groq',
+  ],
+  links: { repo: 'https://github.com/hemant-kaushik/hireloop' },
+};
+
+## Overview
+
+Scroll LinkedIn as usual. hireloop captures the posts on your screen, finds the hiring posts that fit you, drafts an email for each, and sends the ones you approve from your Gmail. It runs locally and is free.
+
+## How it works
+
+<SequenceDiagram
+  title='hireloop · from a LinkedIn post to a sent email'
+  actors={[
+    { id: 'ext', label: 'Chrome extension' },
+    { id: 'server', label: 'Local server' },
+    { id: 'llm', label: 'LLMs' },
+    { id: 'you', label: 'You' },
+    { id: 'gmail', label: 'Gmail' },
+  ]}
+  steps={[
+    {
+      from: 'ext',
+      to: 'server',
+      label: 'Captured posts',
+      detail:
+        'The extension reads the posts you scroll past. It never clicks, scrolls or applies for you.',
+    },
+    {
+      from: 'server',
+      to: 'llm',
+      label: 'Screen + score',
+      detail:
+        'Free pre-filters run first. Then Gemini or Groq screen posts in batches, with emails and phone numbers masked.',
+    },
+    {
+      from: 'server',
+      to: 'you',
+      label: 'Matches to review',
+      detail:
+        'Fitting jobs land in the Inbox, best score first, with the reason for each decision.',
+    },
+    {
+      from: 'you',
+      to: 'server',
+      label: 'Approve a job',
+      detail: 'Nothing is drafted until you approve the job.',
+    },
+    {
+      from: 'server',
+      to: 'llm',
+      label: 'Draft email + resume',
+      detail:
+        'Claude writes the intro and highlights of your template, and tailors a one-page resume from your own source file.',
+    },
+    {
+      from: 'you',
+      to: 'server',
+      label: 'Approve the email',
+      detail:
+        'You edit and approve each email. Words not in your profile are flagged.',
+    },
+    {
+      from: 'server',
+      to: 'gmail',
+      label: 'Send, in working hours',
+      detail:
+        'A queue sends one email at a time within your daily cap and hours, then tracks replies and schedules follow-ups.',
+    },
+  ]}
+/>
+
+## Built for trust
+
+- **You approve everything.** Nothing is drafted before you approve a job, and nothing is sent before you approve the email.
+- **Private by default.** Emails and phone numbers are masked before text goes to an LLM, the drafting model never sees the post's author or email addresses, and API keys stay in a local `.env`.
+- **Careful sending.** Dry-run mode first, a daily cap, sending hours, random gaps, and no re-contacting the same address too soon.
+
+## Beyond LinkedIn
+
+hireloop also reads company job boards (Greenhouse, Lever, Ashby), Google Jobs and several job sites, stores each job once even when it appears in two places, and filters them all the same way. It tracks replies over IMAP, schedules follow-ups and shows stats from the local database.
+
+## Stack
+
+A React + Vite UI and an Express server in TypeScript, with SQLite (Node's built-in `node:sqlite`) and Zod. Screening uses Gemini and Groq on free tiers; drafting and resume tailoring use Claude. Email goes out through Gmail.

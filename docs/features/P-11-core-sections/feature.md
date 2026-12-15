@@ -12,7 +12,7 @@ Redesign the homepage sections in the new design system with real, rewritten con
 
 - Hero: name, "Full-Stack + AI Engineer", pitch, open-to-work badge, location + local time, Resume / Contact / GitHub CTAs
 - About: bento grid (bio, 3 yrs, 10 orgs in production, AI stack, currently learning, photo)
-- Experience: timeline; Repozitory with nested Omnisync / Cooler Master / WahBooks; Croxaint
+- Experience: timeline; Repozitory with nested Omnisync / Cooler Master / WaahBooks; Croxaint
 - Skills: grouped chips (AI, Backend, Frontend, Data, Tools); remove soft-skills grid
 - Education: B.Tech only
 - Contact: CTA, copy-email with toast, socials, form → `POST /api/contact` (Resend)

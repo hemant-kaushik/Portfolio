@@ -1,0 +1,199 @@
+export const meta = {
+  title: 'Omnisync',
+  summary:
+    'An AI-enabled accounting and inventory ERP for steel manufacturing, in production with 10 organisations.',
+  kind: 'Product',
+  role: 'Software Engineer · designed and built from scratch',
+  period: 'Jan 2024 – Present',
+  order: 1,
+  highlights: [
+    'In production with 10 organisations (150–200 users)',
+    'MCP server secured by a custom OAuth 2.1 authorization server',
+    'RAG-powered in-app help assistant',
+    '~60% fewer manual tracking errors',
+  ],
+  metrics: [
+    { value: '10 orgs', label: 'running it in production' },
+    { value: '150–200', label: 'active users' },
+    { value: '~60%', label: 'fewer manual tracking errors' },
+  ],
+  stack: [
+    'React',
+    'TypeScript',
+    'Express',
+    'PostgreSQL',
+    'Redis',
+    'Socket.IO',
+    'Tailwind CSS',
+    'Anthropic',
+    'OpenAI Embeddings',
+    'pgvector',
+    'FastMCP',
+    'OAuth 2.1',
+  ],
+  links: { live: 'https://omnisync.repozitory.com/' },
+  cover: {
+    src: '/work/omnisync/dashboard.webp',
+    alt: 'Omnisync sales and purchase dashboard: totals for the period, a sales-versus-purchases trend line and a comparison bar chart. Client name and amounts blurred.',
+    width: 1600,
+    height: 753,
+  },
+};
+
+## Overview
+
+Omnisync is a full-stack accounting and inventory ERP for steel manufacturers. I designed and built it from scratch at Repozitory Technologies, and it is now in production with **10 organisations and 150–200 users**.
+
+It covers the whole production flow, from raw sheets and coils to finished pipes, with multi-user access and modules for sales and purchases. Moving that tracking into one system **reduced manual tracking errors by about 60%**.
+
+## The production workflow
+
+- **End-to-end tracking** from raw sheet and coil stock through production to finished pipes.
+- **Sales and purchase modules** tied to the same inventory, so stock and accounts stay in step.
+- **Multi-user** access for each organisation's team.
+
+## Real-time and fast
+
+- **Live dashboards and notifications** with WebSockets (Socket.IO): production status, inventory changes and operational metrics update instantly for everyone.
+- **Redis caching** for frequently used reports and dashboard data, which improved response times and took load off PostgreSQL.
+
+## MCP server: AI-native access to live ERP data
+
+I designed and built an MCP server so AI assistants like Claude can query live ERP data through tools. It runs on **FastMCP and Express over stateless Streamable HTTP**, and every tool is **scoped to one organisation's data**.
+
+To make that safe, the server is protected by a **custom OAuth 2.1 authorization server** with PKCE, dynamic client registration and token rotation. This is the flow when an assistant connects:
+
+<SequenceDiagram
+  title='MCP + OAuth 2.1 (PKCE) · how an AI assistant gets access'
+  actors={[
+    { id: 'client', label: 'AI assistant' },
+    { id: 'mcp', label: 'MCP server' },
+    { id: 'auth', label: 'OAuth 2.1 server' },
+    { id: 'erp', label: 'ERP data' },
+  ]}
+  steps={[
+    {
+      from: 'client',
+      to: 'mcp',
+      label: 'Connect, no token',
+      detail:
+        'The assistant calls the MCP server over Streamable HTTP. Without a valid token the request is refused.',
+    },
+    {
+      from: 'mcp',
+      to: 'client',
+      label: '401 + where to authorise',
+      detail:
+        'The MCP server answers 401 and points the client to the authorization server.',
+    },
+    {
+      from: 'client',
+      to: 'auth',
+      label: 'Dynamic client registration',
+      detail:
+        'The assistant registers itself as an OAuth client on the fly, so no one has to create credentials by hand.',
+    },
+    {
+      from: 'client',
+      to: 'auth',
+      label: 'Authorize with PKCE challenge',
+      detail:
+        'The client sends a code challenge (PKCE). The user signs in and approves access.',
+    },
+    {
+      from: 'auth',
+      to: 'client',
+      label: 'Authorization code',
+      detail: 'The authorization server returns a short-lived code.',
+    },
+    {
+      from: 'client',
+      to: 'auth',
+      label: 'Code + verifier → tokens',
+      detail:
+        'The client proves it started the flow by sending the PKCE verifier, and receives an access token and a refresh token.',
+    },
+    {
+      from: 'client',
+      to: 'mcp',
+      label: 'Tool call + bearer token',
+      detail:
+        'Every request carries the access token. The server is stateless, so each call is checked on its own.',
+    },
+    {
+      from: 'mcp',
+      to: 'erp',
+      label: 'Query one organisation',
+      detail:
+        "The tool runs against live ERP data, limited to the token's organisation.",
+    },
+    {
+      from: 'mcp',
+      to: 'client',
+      label: 'Tool result',
+      detail: 'The assistant gets the data back and answers the user.',
+    },
+    {
+      from: 'client',
+      to: 'auth',
+      label: 'Refresh → rotated tokens',
+      detail:
+        'When the access token expires, the refresh token is exchanged for a new pair (token rotation).',
+    },
+  ]}
+/>
+
+## RAG-powered help assistant
+
+Inside the app, a help assistant answers questions from the product documentation using semantic search. The documentation is split into chunks, embedded with OpenAI embeddings and stored in PostgreSQL with pgvector.
+
+<SequenceDiagram
+  title='RAG help assistant · answering a question'
+  actors={[
+    { id: 'user', label: 'User' },
+    { id: 'app', label: 'Omnisync API' },
+    { id: 'embed', label: 'OpenAI Embeddings' },
+    { id: 'db', label: 'pgvector' },
+    { id: 'llm', label: 'LLM' },
+  ]}
+  steps={[
+    {
+      from: 'user',
+      to: 'app',
+      label: 'Asks a question',
+      detail: 'A user asks how to do something in Omnisync.',
+    },
+    {
+      from: 'app',
+      to: 'embed',
+      label: 'Embed the question',
+      detail: 'The question is turned into a vector.',
+    },
+    {
+      from: 'app',
+      to: 'db',
+      label: 'Semantic search',
+      detail:
+        'pgvector finds the documentation chunks closest in meaning to the question.',
+    },
+    {
+      from: 'app',
+      to: 'llm',
+      label: 'Question + top chunks',
+      detail:
+        'The model gets the question with the retrieved chunks and answers from them.',
+    },
+    {
+      from: 'app',
+      to: 'user',
+      label: 'Answer from the docs',
+      detail: 'The user gets an answer grounded in the product documentation.',
+    },
+  ]}
+/>
+
+## Results
+
+- In production with **10 organisations (150–200 users)**.
+- **~60% fewer manual tracking errors** across the production flow.
+- AI assistants can work with live ERP data **without** getting access beyond one organisation.

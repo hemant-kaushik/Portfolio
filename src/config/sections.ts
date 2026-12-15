@@ -1,5 +1,5 @@
 export type SectionId =
-  'hero' | 'about' | 'experience' | 'skills' | 'education' | 'contact';
+  'hero' | 'about' | 'work' | 'experience' | 'skills' | 'education' | 'contact';
 
 export type SectionConfig = {
   id: SectionId;
@@ -12,6 +12,7 @@ export type SectionConfig = {
 export const sections: SectionConfig[] = [
   { id: 'hero', label: 'Home', enabled: true, inNav: false },
   { id: 'about', label: 'About', enabled: true, inNav: true },
+  { id: 'work', label: 'Work', enabled: true, inNav: true },
   { id: 'experience', label: 'Experience', enabled: true, inNav: true },
   { id: 'skills', label: 'Skills', enabled: true, inNav: true },
   { id: 'education', label: 'Education', enabled: true, inNav: true },
