@@ -6,13 +6,13 @@ Personal portfolio of **Hemant Kaushik, Full-Stack + AI Engineer**.
 
 ## Stack
 
-Currently React + Vite + TypeScript + Tailwind v4 + Framer Motion. Migrating to **Next.js (App Router)** + MDX, deployed on **Vercel** (Phase 1).
+**Next.js 16** (App Router) + TypeScript + Tailwind v4 + Framer Motion, deployed on **Vercel**.
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev      # start dev server
+npm run dev      # start dev server at http://localhost:3000
 npm run lint     # lint
 npm run build    # type-check + production build
 ```

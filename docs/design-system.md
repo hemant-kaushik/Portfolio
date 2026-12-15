@@ -1,7 +1,7 @@
 # Design System
 
 > Direction: dark-first, editorial, bento layouts. Restrained motion. One accent colour.
-> Tokens are defined in Tailwind v4 `@theme` in Phase 1; values below may be tuned there and this file updated.
+> Tokens live in `src/styles/globals.css` (CSS variables + Tailwind v4 `@theme inline`). Use them as `bg-bg`, `bg-surface`, `border-border`, `text-fg`, `text-muted`, `text-accent`, `font-display`, `font-mono`.
 
 ## Colour tokens
 
@@ -43,7 +43,8 @@ Scale (rem): 0.75 · 0.875 · 1 · 1.125 · 1.5 · 2 · 3 · 4.5 (hero, fluid wi
 | Badge | status dot (e.g. "Open to opportunities") |
 | Section | `id`, eyebrow, title, children |
 | Container | width + gutters |
-| BentoTile | `span` props per breakpoint |
+| BentoTile / BentoGrid | `size`: `sm` (3/12), `md` (4/12), `lg` (8/12), `full`; 6 cols on tablet, 1 on mobile |
+| Reveal | fade + 12px rise on first view; wrap any block |
 | ThemeToggle | dark ↔ light |
 
 ## Motion

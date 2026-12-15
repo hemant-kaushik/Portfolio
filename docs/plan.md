@@ -25,18 +25,20 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done
 
 | Phase | Branch | Status | Feature doc |
 |---|---|---|---|
-| 0. Docs & workflow | `P-8` | 🟡 | [feature](features/P-8-docs-workflow/feature.md) |
-| 1. Foundation | `P-9` | ⬜ | [feature](features/P-9-foundation/feature.md) |
-| 2. Core sections | `P-10` | ⬜ | [feature](features/P-10-core-sections/feature.md) |
-| 3. Work & case studies | `P-11` | ⬜ | [feature](features/P-11-work-case-studies/feature.md) |
-| 4. Polish & launch | `P-12` | ⬜ | [feature](features/P-12-polish-launch/feature.md) |
+| 0. Docs & workflow | `P-9` | ✅ | [feature](features/P-9-docs-workflow/feature.md) |
+| 1. Foundation | `P-10` | 🟡 | [feature](features/P-10-foundation/feature.md) |
+| 2. Core sections | `P-11` | ⬜ | [feature](features/P-11-core-sections/feature.md) |
+| 3. Work & case studies | `P-12` | ⬜ | [feature](features/P-12-work-case-studies/feature.md) |
+| 4. Polish & launch | `P-13` | ⬜ | [feature](features/P-13-polish-launch/feature.md) |
 
 ## Phases
 
-### Phase 0 — Docs & workflow (`P-8`, ~½ day)
+> History: `P-1` … `P-7` built the original sections; `P-8` added the Footer and button hover effects.
+
+### Phase 0 — Docs & workflow (`P-9`, ~½ day)
 `CLAUDE.md`, this plan, `architecture.md`, `design-system.md`, `content-guide.md`, feature-doc templates, a feature folder per phase. No app code changes.
 
-### Phase 1 — Foundation (`P-9`, ~2 days)
+### Phase 1 — Foundation (`P-10`, ~2 days)
 - Migrate to Next.js App Router with the modular structure (`content/`, `sections/`, `components/ui/`, `config/`).
 - Design tokens (Tailwind v4 `@theme`), fonts (Geist, Instrument Serif, Geist Mono), dark/light theme.
 - UI primitives: Button, Card, Tag, Badge, Section, Container, BentoTile, ThemeToggle.
@@ -44,14 +46,14 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done
 - Fix existing bugs: `isMobile` layout, dead nav links/buttons, 940 KB profile photo, lint errors.
 - SEO baseline (metadata, favicon, sitemap, robots). First Vercel deploy.
 
-### Phase 2 — Core sections (`P-10`, ~2–3 days)
+### Phase 2 — Core sections (`P-11`, ~2–3 days)
 Hero, About (bento), Experience timeline, Skills (grouped chips), Education (B.Tech only), Contact (copy-email, socials, working form via Resend server route), Footer.
 
-### Phase 3 — Work & case studies (`P-11`, ~3 days)
+### Phase 3 — Work & case studies (`P-12`, ~3 days)
 Work section with 4 cards + MDX case-study pages at `/work/[slug]`:
 Omnisync (with animated MCP + OAuth 2.1 / PKCE flow diagram, RAG assistant, Redis, WebSockets), WahBooks, Cooler Master, hireloop.
 
-### Phase 4 — Polish & launch (`P-12`, ~2 days)
+### Phase 4 — Polish & launch (`P-13`, ~2 days)
 Motion system (reduced-motion safe), scroll-spy nav, card spotlight, ⌘K command palette, role switch (Full-Stack · Backend+AI · Full-Stack+AI → matching CV), accessibility pass, Lighthouse ≥ 95, OG images, analytics, 404. Off-repo: GitHub READMEs, archive practice repos, rename repo, sync LinkedIn.
 
 ## Inputs needed from Hemant
