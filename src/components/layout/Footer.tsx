@@ -49,7 +49,6 @@ export function Footer({
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
-        <p>{sectionCopy.footer.builtWith}</p>
         <Link href='/#hero' className='transition-colors hover:text-fg'>
           {sectionCopy.footer.top} ↑
         </Link>
