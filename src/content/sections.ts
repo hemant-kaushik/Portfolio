@@ -81,7 +81,6 @@ export const sectionCopy = {
     hint: '↑↓ to move · Enter to select · Esc to close',
   },
   footer: {
-    builtWith: 'Built with Next.js · deployed on Vercel',
     top: 'Back to top',
   },
 } as const;
