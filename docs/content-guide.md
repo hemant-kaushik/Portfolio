@@ -32,7 +32,7 @@ To draft a project without publishing it, start the file name with `_` (e.g. `_d
 
 ## Swap / add a resume
 
-The site serves `public/resume/Hemant-Kaushik-CV.pdf` (set in `profile.resume`). To update it, replace that file with a new export **with the phone number removed**, keeping the file name.
+The site serves `public/resume/Hemant-Kaushik-Resume.pdf` (set in `profile.resume`). To update it, replace that file with a new export **with the phone number removed**, keeping the file name.
 
 ## Highlight a metric
 

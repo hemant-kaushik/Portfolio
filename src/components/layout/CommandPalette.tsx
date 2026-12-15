@@ -90,7 +90,7 @@ export function CommandPalette({ items, projects }: CommandPaletteProps) {
       })),
       {
         id: 'cv',
-        label: copy.downloadCv,
+        label: copy.downloadResume,
         group: copy.open,
         icon: FiDownload,
         action: { kind: 'open', href: profile.resume.href },

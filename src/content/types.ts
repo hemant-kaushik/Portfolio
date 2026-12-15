@@ -29,7 +29,6 @@ export type Profile = {
   bio: string[];
   stats: Stat[];
   aiStack: string[];
-  learning: string[];
   socials: SocialLink[];
 };
 

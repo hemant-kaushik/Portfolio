@@ -46,7 +46,7 @@ export function Button({
 
   if (props.href !== undefined) {
     const { href, ...rest } = props as ButtonAsLink;
-    // Internal page links use next/link; files (e.g. the CV PDF) stay plain anchors.
+    // Internal page links use next/link; files (e.g. the resume PDF) stay plain anchors.
     const isFile = /\.[a-z0-9]+$/i.test(href.split(/[?#]/)[0]);
     if (href.startsWith('/') && !isFile) {
       return <Link href={href} className={classes} {...rest} />;

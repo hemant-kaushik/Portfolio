@@ -14,7 +14,7 @@ export const sectionCopy = {
     },
     primaryCta: 'View my work',
     secondaryCta: 'Get in touch',
-    resumeCta: 'Download CV',
+    resumeCta: 'Download resume',
     localTimeLabel: 'Local time',
   },
   about: {
@@ -24,7 +24,6 @@ export const sectionCopy = {
     locationLabel: 'location',
     timeLabel: 'local_time',
     aiStackLabel: 'ai_stack',
-    learningLabel: 'learning',
   },
   work: {
     eyebrow: 'Work',
@@ -66,7 +65,7 @@ export const sectionCopy = {
       rateLimited: 'Too many messages. Please try again in a few minutes.',
     },
   },
-  nav: { resume: 'CV' },
+  nav: { resume: 'Resume' },
   palette: {
     trigger: 'Search',
     title: 'Command palette',
@@ -74,7 +73,7 @@ export const sectionCopy = {
     empty: 'No matching commands.',
     goTo: 'Go to',
     caseStudy: 'Case study',
-    downloadCv: 'Download CV',
+    downloadResume: 'Download resume',
     copyEmail: 'Copy email address',
     emailCopied: 'Email copied',
     toggleTheme: 'Toggle light / dark theme',

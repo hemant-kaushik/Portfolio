@@ -1,6 +1,6 @@
 # P-11 — Core sections
 
-**Phase:** 2 · **Branch:** `P-11` · **Status:** 🟡 in progress
+**Phase:** 2 · **Branch:** `P-11` · **Status:** ✅ done
 
 ## Goal
 

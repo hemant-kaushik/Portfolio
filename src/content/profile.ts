@@ -6,12 +6,12 @@ export const profile: Profile = {
   pitch:
     'I build production ERPs and wire AI into them, from PostgreSQL schemas and real-time dashboards to MCP servers and RAG assistants.',
   status: 'Open to opportunities',
-  location: 'Jewar, Uttar Pradesh, India',
+  location: 'Noida, Uttar Pradesh, India',
   timeZone: 'Asia/Kolkata',
   email: 'kaushikhemant166@gmail.com',
   resume: {
-    href: '/resume/Hemant-Kaushik-CV.pdf',
-    fileName: 'Hemant-Kaushik-CV.pdf',
+    href: '/resume/Hemant-Kaushik-Resume.pdf',
+    fileName: 'Hemant-Kaushik-Resume.pdf',
   },
   bio: [
     'I am a full-stack software engineer with 3 years of experience building production web applications with React, Node.js, PostgreSQL and Python, and shipping AI features inside them.',
@@ -32,7 +32,6 @@ export const profile: Profile = {
     'MCP',
     'LangGraph',
   ],
-  learning: ['Agentic AI', 'Multi-agent systems', 'AI automation'],
   socials: [
     {
       key: 'github',

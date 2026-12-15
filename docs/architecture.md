@@ -20,7 +20,7 @@ src/
     page.tsx                # renders sections from config/sections.ts
     work/[slug]/page.tsx    # MDX case-study pages
     api/contact/route.ts    # contact form → Resend (validation, honeypot, rate limit)
-    sitemap.ts, robots.ts   # not-found.tsx later (P-13)
+    sitemap.ts, robots.ts
   content/
     profile.ts              # name, headline, bio, location, socials, resume links
     experience.ts
@@ -50,7 +50,7 @@ src/
     globals.css             # Tailwind import + @theme tokens
 public/
   work/<slug>/              # project screenshots
-  resume/                   # Hemant-Kaushik-CV.pdf (FS+AI, no phone)
+  resume/                   # Hemant-Kaushik-Resume.pdf (FS+AI, no phone)
 ```
 
 ## Section registry
