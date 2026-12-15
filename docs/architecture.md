@@ -18,7 +18,7 @@ src/
     providers.tsx           # next-themes + MotionConfig (reduced motion)
     icon.svg                # favicon
     page.tsx                # renders sections from config/sections.ts
-    work/[slug]/page.tsx    # MDX case-study pages (later: P-12)
+    work/[slug]/page.tsx    # MDX case-study pages
     api/contact/route.ts    # contact form → Resend (validation, honeypot, rate limit)
     sitemap.ts, robots.ts   # not-found.tsx later (P-13)
   content/
@@ -27,14 +27,14 @@ src/
     skills.ts
     education.ts
     sections.ts             # section headings + short copy
-    work/                   # (later: P-12)
+    work/                   # one .mdx per project
       omnisync.mdx          # frontmatter + case-study body
-      wahbooks.mdx
+      waahbooks.mdx
       cooler-master.mdx
       hireloop.mdx
     types.ts                # shared content types
   sections/
-    Hero.tsx  About.tsx  Experience.tsx  Skills.tsx  Education.tsx  Contact.tsx  (Work.tsx later)
+    Hero.tsx  About.tsx  Experience.tsx  Skills.tsx  Education.tsx  Contact.tsx  Work.tsx
     contact/ContactForm.tsx # client form used by Contact
     index.ts                # id → component map
   components/
@@ -44,7 +44,7 @@ src/
   config/
     site.ts                 # site URL, title template, OG defaults
     sections.ts             # ordered list of enabled sections
-  lib/                      # cn(), Emphasis (**metric** highlighting), contact validation; mdx loader later
+  lib/                      # cn(), Emphasis (**metric** highlighting), contact validation, work.ts (MDX project loader)
   assets/                   # profile.webp
   styles/
     globals.css             # Tailwind import + @theme tokens
@@ -66,26 +66,40 @@ export const sections = [
 
 `src/sections/index.ts` maps each `id` to its component; `app/page.tsx` renders the enabled ones in order. Keeping the components out of the config stops the client-side Navbar from pulling every section into its bundle.
 
-`id` doubles as the anchor (`#about`) used by the navbar, footer and (later) the ⌘K palette.
+`id` doubles as the anchor (`#about`) used by the navbar, footer and the ⌘K palette.
 
 ## Work / case studies
 
-Each `content/work/<slug>.mdx` has typed frontmatter:
+Each `src/content/work/<slug>.mdx` exports a typed `meta` object (`WorkMeta` in `src/content/types.ts`) instead of YAML frontmatter, and its body is the case study:
 
-```yaml
-title: Omnisync
-summary: AI-enabled ERP for steel manufacturing
-role: Full-stack engineer
-period: 2024 – Present
-tags: [React, TypeScript, PostgreSQL, Redis, MCP]
-links: { live: '', github: '' }
-cover: /work/omnisync/cover.webp
-order: 1
-featured: true
-client: true
+```mdx
+export const meta = {
+  title: 'Omnisync',
+  summary: 'One line for the card and metadata.',
+  kind: 'Product', // 'Product' | 'Client' | 'Side project'
+  role: 'Software Engineer · designed and built from scratch',
+  period: 'Jan 2024 – Present', // optional: omit if not verified
+  order: 1, // lower comes first
+  highlights: ['Short facts for the card'],
+  stack: ['React', 'PostgreSQL'],
+  metrics: [{ value: '10 orgs', label: 'in production' }], // optional, real numbers only
+  links: { live: '', repo: '' }, // optional
+  cover: {
+    src: '/work/omnisync/dashboard.webp',
+    alt: '…',
+    width: 1600,
+    height: 753,
+  }, // optional; pixel size of the file
+};
+
+## Overview
+
+…
 ```
 
-The Work section and `/work/[slug]` routes are generated from these files.
+- `src/lib/work.ts` lists the folder (the file name is the slug; files starting with `_` are skipped), imports each file, and fails the build with a clear message if `meta` is missing fields.
+- The Work section (`src/sections/Work.tsx` → `components/work/WorkList.tsx`), `/work/[slug]` (statically generated, `dynamicParams = false`), the sitemap and the ⌘K palette are all generated from these files.
+- Element styles and MDX-global components (e.g. `<SequenceDiagram>`) live in `src/mdx-components.tsx`.
 
 ## Rendering & data flow
 

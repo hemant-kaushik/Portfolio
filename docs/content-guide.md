@@ -12,22 +12,23 @@
 
 ## Edit experience / skills / education
 
-- `src/content/experience.ts` — roles; Repozitory has nested projects (Omnisync, Cooler Master, WahBooks).
+- `src/content/experience.ts` — roles; Repozitory has nested projects (Omnisync, Cooler Master, WaahBooks).
 - `src/content/skills.ts` — grouped: AI, Backend, Frontend, Data, Tools.
 - `src/content/education.ts` — B.Tech only.
 
 ## Add a project (case study)
 
-1. Create `src/content/work/<slug>.mdx` with the frontmatter shown in [`architecture.md`](architecture.md#work--case-studies).
-2. Put images in `public/work/<slug>/` — prefer `.webp`, max 1600px wide, `cover.webp` for the card.
-3. Write the body using this outline:
-   - **Problem** — who it's for and what was broken
-   - **My role** — what you owned
-   - **Architecture** — diagram + short explanation
-   - **Highlights** — 3–5 technical decisions
-   - **Results** — real metrics only
-   - **Stack**
-4. Set `order` and `featured`. No component changes are needed.
+1. Copy an existing file in `src/content/work/` to `src/content/work/<slug>.mdx` (the file name becomes the URL `/work/<slug>`).
+2. Edit `export const meta` at the top (fields are explained in [`architecture.md`](architecture.md#work--case-studies)). `order` sets the position. If a field is missing, `npm run build` fails and names it.
+3. Put images in `public/work/<slug>/` (`.webp`, max 1600px wide, client data blurred) and set `cover: { src: '/work/<slug>/dashboard.webp', alt: '…', width, height }` (the file's pixel size). Use them in the body with `![alt](/work/<slug>/file.webp)`.
+4. Write the body in Markdown using this outline:
+   - **Overview**: what it is, who it's for, your role
+   - **What it does / what I built**
+   - **Architecture**: a `<SequenceDiagram>` (see `omnisync.mdx`) + short explanation
+   - **Results**: real metrics only
+5. That's it: the Work list, the case-study page, prev/next links, the sitemap and the ⌘K palette pick it up. No component changes.
+
+To draft a project without publishing it, start the file name with `_` (e.g. `_draft.mdx`).
 
 ## Swap / add a resume
 

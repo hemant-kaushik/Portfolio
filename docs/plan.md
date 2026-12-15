@@ -8,16 +8,16 @@ A modular, professional portfolio that positions Hemant Kaushik as a **Full-Stac
 
 ## Decisions
 
-| Topic        | Decision                                                                                                                          |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Framework    | Migrate from Vite SPA to **Next.js (App Router)**                                                                                 |
-| Headline     | **Full-Stack + AI Engineer**                                                                                                      |
-| Projects     | Omnisync, WahBooks, Cooler Master (client, links + dashboard screenshots + diagrams) and **hireloop** (only side project for now) |
-| AI chat      | **Not included**                                                                                                                  |
-| Hosting      | **Vercel**: https://hemant-kaushik.vercel.app (no custom domain). `main` = production; other branches get preview URLs            |
-| Theme        | Dark-first, light theme available                                                                                                 |
-| Phone number | Not shown on site                                                                                                                 |
-| Docs         | Docs-first workflow: every phase has `feature.md` + `keep-in-mind.md`                                                             |
+| Topic        | Decision                                                                                                                           |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Framework    | Migrate from Vite SPA to **Next.js (App Router)**                                                                                  |
+| Headline     | **Full-Stack + AI Engineer**                                                                                                       |
+| Projects     | Omnisync, WaahBooks, Cooler Master (client, links + dashboard screenshots + diagrams) and **hireloop** (only side project for now) |
+| AI chat      | **Not included**                                                                                                                   |
+| Hosting      | **Vercel**: https://hemant-kaushik.vercel.app (no custom domain). `main` = production; other branches get preview URLs             |
+| Theme        | Dark-first, light theme available                                                                                                  |
+| Phone number | Not shown on site                                                                                                                  |
+| Docs         | Docs-first workflow: every phase has `feature.md` + `keep-in-mind.md`                                                              |
 
 ## Status
 
@@ -28,7 +28,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done
 | 0. Docs & workflow     | `P-9`  | ✅     | [feature](features/P-9-docs-workflow/feature.md)      |
 | 1. Foundation          | `P-10` | ✅     | [feature](features/P-10-foundation/feature.md)        |
 | 2. Core sections       | `P-11` | 🟡     | [feature](features/P-11-core-sections/feature.md)     |
-| 3. Work & case studies | `P-12` | ⬜     | [feature](features/P-12-work-case-studies/feature.md) |
+| 3. Work & case studies | `P-12` | 🟡     | [feature](features/P-12-work-case-studies/feature.md) |
 | 4. Polish & launch     | `P-13` | ⬜     | [feature](features/P-13-polish-launch/feature.md)     |
 
 ## Phases
@@ -55,7 +55,7 @@ Hero, About (bento), Experience timeline, Skills (grouped chips), Education (B.T
 ### Phase 3 — Work & case studies (`P-12`, ~3 days)
 
 Work section with 4 cards + MDX case-study pages at `/work/[slug]`:
-Omnisync (with animated MCP + OAuth 2.1 / PKCE flow diagram, RAG assistant, Redis, WebSockets), WahBooks, Cooler Master, hireloop.
+Omnisync (with animated MCP + OAuth 2.1 / PKCE flow diagram, RAG assistant, Redis, WebSockets), WaahBooks, Cooler Master, hireloop.
 
 ### Phase 4 — Polish & launch (`P-13`, ~2 days)
 

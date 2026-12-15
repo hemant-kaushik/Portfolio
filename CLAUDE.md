@@ -45,7 +45,7 @@ See [`docs/architecture.md`](docs/architecture.md) for detail.
 - Positioning headline: **"Full-Stack + AI Engineer"**.
 - Source material: Hemant's CVs (FS, BE+AI, FS+AI), LinkedIn export, GitHub `hemant-kaushik`. Use the FS+AI CV as the default voice.
 - **Do not publish the phone number** on the site.
-- Client projects (Omnisync, WahBooks, Cooler Master): only use links/screenshots Hemant has provided; diagrams are always fine.
+- Client projects (Omnisync, WaahBooks, Cooler Master): only use links/screenshots Hemant has provided; diagrams are always fine.
 - Only claim metrics that appear in the CVs (e.g. 10 orgs / 150–200 users, ~60% fewer manual tracking errors). Don't invent numbers.
 - Side projects: only **hireloop** for now.
 

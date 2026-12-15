@@ -8,6 +8,7 @@ import { profile } from '@/content/profile';
 import { sectionCopy } from '@/content/sections';
 import { navItems } from '@/config/sections';
 import { siteConfig } from '@/config/site';
+import { getAllWork } from '@/lib/work';
 import { cn } from '@/lib/cn';
 import '@/styles/globals.css';
 import { Providers } from './providers';
@@ -48,8 +49,16 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const items = navItems.map(({ id, label }) => ({ id, label }));
+  const projects = (await getAllWork()).map(({ slug, title }) => ({
+    slug,
+    title,
+  }));
   return (
     <html
       lang='en'
@@ -73,6 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               label: sectionCopy.nav.resume,
             }}
             items={items}
+            projects={projects}
           />
           <main id='main'>{children}</main>
           <Footer items={items} />

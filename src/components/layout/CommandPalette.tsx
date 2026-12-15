@@ -17,6 +17,7 @@ import {
   FiCopy,
   FiDownload,
   FiExternalLink,
+  FiFileText,
   FiMoon,
   FiSearch,
 } from 'react-icons/fi';
@@ -29,6 +30,7 @@ const copy = sectionCopy.palette;
 
 type Action =
   | { kind: 'go'; sectionId: string }
+  | { kind: 'page'; href: string }
   | { kind: 'open'; href: string }
   | { kind: 'copy-email' }
   | { kind: 'theme' };
@@ -43,10 +45,11 @@ type Command = {
 
 type CommandPaletteProps = {
   items: Pick<SectionConfig, 'id' | 'label'>[];
+  projects: { slug: string; title: string }[];
 };
 
 /** ⌘K / Ctrl+K command palette, built on the native <dialog> for focus trapping and Esc. */
-export function CommandPalette({ items }: CommandPaletteProps) {
+export function CommandPalette({ items, projects }: CommandPaletteProps) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -77,6 +80,13 @@ export function CommandPalette({ items }: CommandPaletteProps) {
         group: copy.goTo,
         icon: FiArrowRight,
         action: { kind: 'go', sectionId: item.id } as const,
+      })),
+      ...projects.map((project) => ({
+        id: `work-${project.slug}`,
+        label: project.title,
+        group: copy.caseStudy,
+        icon: FiFileText,
+        action: { kind: 'page', href: `/work/${project.slug}` } as const,
       })),
       {
         id: 'cv',
@@ -109,7 +119,7 @@ export function CommandPalette({ items }: CommandPaletteProps) {
           action: { kind: 'open', href: s.href } as const,
         })),
     ],
-    [items]
+    [items, projects]
   );
 
   const results = useMemo(() => {
@@ -145,6 +155,9 @@ export function CommandPalette({ items }: CommandPaletteProps) {
     switch (action.kind) {
       case 'go':
         router.push(`/#${action.sectionId}`);
+        break;
+      case 'page':
+        router.push(action.href);
         break;
       case 'open':
         window.open(action.href, '_blank', 'noopener,noreferrer');

@@ -12,9 +12,10 @@ type NavbarProps = {
   brand: string;
   resume: { href: string; label: string };
   items: Pick<SectionConfig, 'id' | 'label'>[];
+  projects: { slug: string; title: string }[];
 };
 
-export function Navbar({ brand, resume, items }: NavbarProps) {
+export function Navbar({ brand, resume, items, projects }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const handle = brand
     .split(' ')
@@ -51,7 +52,7 @@ export function Navbar({ brand, resume, items }: NavbarProps) {
           </nav>
 
           <div className='flex items-center gap-2'>
-            <CommandPalette items={items} />
+            <CommandPalette items={items} projects={projects} />
             <Button
               href={resume.href}
               variant='secondary'

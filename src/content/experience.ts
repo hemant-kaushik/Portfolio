@@ -48,7 +48,7 @@ export const experience: ExperienceItem[] = [
         ],
       },
       {
-        name: 'WahBooks',
+        name: 'WaahBooks',
         summary:
           'Accounting and inventory ERP for the wholesale pharmaceutical market',
         highlights: [

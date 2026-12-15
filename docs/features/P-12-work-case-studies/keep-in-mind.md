@@ -16,6 +16,10 @@
 
 ## Decisions log
 
-| Date | Decision | Why |
-| ---- | -------- | --- |
-|      |          |     |
+| Date       | Decision                                                                                                                            | Why                                                                                             |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 2026-12-15 | `@next/mdx` with `export const meta` instead of YAML frontmatter                                                                    | Typed in TS, no gray-matter/remote compiler; one source of truth per project                    |
+| 2026-12-15 | 4 case studies (Omnisync, WaahBooks, Cooler Master, hireloop); MCP server and RAG assistant are sections + diagrams inside Omnisync | Matches the plan; they are parts of Omnisync, not separate products                             |
+| 2026-12-15 | Ship without client links/screenshots; covers are diagrams/typographic                                                              | Hemant hasn't sent approved assets yet; drop files in `public/work/<slug>/` + set `cover` later |
+| 2026-12-15 | hireloop content taken from its public README and package.json                                                                      | Only verifiable facts; no usage numbers claimed                                                 |
+| 2026-12-15 | Renamed WahBooks → **WaahBooks** everywhere (slug `/work/waahbooks`)                                                                | The product's logo and domain (waahbooks.com) use WaahBooks; the CV spelling was wrong          |
