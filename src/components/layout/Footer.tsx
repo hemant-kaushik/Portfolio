@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { profile } from '@/content/profile';
+import { sectionCopy } from '@/content/sections';
 import type { SectionConfig } from '@/config/sections';
 import { SocialIcon } from './SocialIcon';
 
@@ -12,11 +13,6 @@ export function Footer({
   return (
     <footer className='border-t border-border'>
       <Container className='flex flex-col items-center justify-between gap-6 py-10 md:flex-row'>
-        <div className='text-center md:text-left'>
-          <p className='font-display text-xl'>{profile.name}</p>
-          <p className='text-sm text-muted'>{profile.headline}</p>
-        </div>
-
         <nav aria-label='Footer'>
           <ul className='flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted'>
             {items.map((item) => (
@@ -49,9 +45,15 @@ export function Footer({
           ))}
         </ul>
       </Container>
-      <p className='border-t border-border py-4 text-center font-mono text-xs text-muted'>
-        © {new Date().getFullYear()} {profile.name}
-      </p>
+      <Container className='flex flex-col items-center justify-between gap-2 border-t border-border py-5 font-mono text-xs text-muted md:flex-row'>
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <p>{sectionCopy.footer.builtWith}</p>
+        <Link href='/#hero' className='transition-colors hover:text-fg'>
+          {sectionCopy.footer.top} ↑
+        </Link>
+      </Container>
     </footer>
   );
 }

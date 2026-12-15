@@ -11,15 +11,24 @@ export type Stat = {
   label: string;
 };
 
+export type Resume = {
+  href: string;
+  fileName: string;
+};
+
 export type Profile = {
   name: string;
   headline: string;
   pitch: string;
   status: string;
   location: string;
+  /** IANA time zone, used for the local-time widget. */
+  timeZone: string;
   email: string;
+  resume: Resume;
   bio: string[];
   stats: Stat[];
+  aiStack: string[];
   learning: string[];
   socials: SocialLink[];
 };

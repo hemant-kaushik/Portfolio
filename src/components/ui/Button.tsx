@@ -19,8 +19,10 @@ type ButtonAsLink = CommonProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-fg hover:opacity-90',
-  secondary: 'border border-border-strong text-fg hover:bg-surface',
+  primary:
+    'bg-accent text-accent-fg hover:opacity-90 motion-safe:hover:-translate-y-0.5',
+  secondary:
+    'border border-border-strong text-fg hover:bg-surface motion-safe:hover:-translate-y-0.5',
   ghost: 'text-muted hover:text-fg',
 };
 
@@ -36,7 +38,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    'inline-flex items-center justify-center rounded-full font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex items-center justify-center rounded-lg font-medium transition disabled:pointer-events-none disabled:opacity-50',
     variants[variant],
     sizes[size],
     className
@@ -44,7 +46,9 @@ export function Button({
 
   if (props.href !== undefined) {
     const { href, ...rest } = props as ButtonAsLink;
-    if (href.startsWith('/')) {
+    // Internal page links use next/link; files (e.g. the CV PDF) stay plain anchors.
+    const isFile = /\.[a-z0-9]+$/i.test(href.split(/[?#]/)[0]);
+    if (href.startsWith('/') && !isFile) {
       return <Link href={href} className={classes} {...rest} />;
     }
     const external = href.startsWith('http');
