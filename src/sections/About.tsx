@@ -55,11 +55,6 @@ export function About() {
                 <LocalTime timeZone={profile.timeZone} />
               </Row>
               <Row label={copy.aiStackLabel}>{profile.aiStack.join(', ')}</Row>
-              <Row label={copy.learningLabel}>
-                <span className='text-accent'>
-                  {profile.learning.join(', ')}
-                </span>
-              </Row>
             </dl>
           </TerminalWindow>
         </Reveal>

@@ -22,7 +22,7 @@ Move to Next.js with the modular architecture and design tokens, port existing c
 
 **Out of scope**
 
-- New section designs (P-11), projects (P-12), ⌘K / role switch (P-13)
+- New section designs (P-11), projects (P-12)
 
 ## Tasks
 

@@ -1,6 +1,6 @@
 # P-12 — Work & case studies
 
-**Phase:** 3 · **Branch:** `P-12` · **Status:** 🟡 in progress
+**Phase:** 3 · **Branch:** `P-12` · **Status:** ✅ done
 
 ## Goal
 
