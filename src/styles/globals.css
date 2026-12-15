@@ -2,27 +2,31 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens — see docs/design-system.md */
+/* Design tokens — see docs/design-system.md. Light = Paper, dark = Indigo Night. */
 :root {
-  --bg: #fafaf9;
+  --bg: #f7f6f2;
   --surface: #ffffff;
   --border: rgb(0 0 0 / 0.08);
   --border-strong: rgb(0 0 0 / 0.16);
-  --fg: #111113;
-  --muted: #5f5f66;
-  --accent: #4d7c0f;
+  --fg: #16171b;
+  --soft: #4b4f58;
+  --muted: #62666f;
+  --accent: #2f5bff;
   --accent-fg: #ffffff;
+  --danger: #b91c1c;
 }
 
 .dark {
-  --bg: #0a0a0b;
-  --surface: #141416;
+  --bg: #0b0d17;
+  --surface: #131628;
   --border: rgb(255 255 255 / 0.08);
   --border-strong: rgb(255 255 255 / 0.16);
-  --fg: #ededed;
-  --muted: #8a8a8f;
-  --accent: #c8f542;
-  --accent-fg: #0a0a0b;
+  --fg: #ecebfa;
+  --soft: #b0b3cc;
+  --muted: #8a8da8;
+  --accent: #9d8cff;
+  --accent-fg: #0b0d17;
+  --danger: #f87171;
 }
 
 @theme inline {
@@ -31,13 +35,22 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-fg: var(--fg);
+  --color-soft: var(--soft);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-caret: caret 1s steps(1) infinite;
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -62,4 +75,25 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
+}
+
+/* Page-wide cursor spotlight. --spot-x / --spot-y are set by <Spotlight />. */
+@utility bg-spotlight-grid {
+  background-image:
+    linear-gradient(to right, var(--border-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(
+    18rem circle at var(--spot-x, 75%) var(--spot-y, 20%),
+    black,
+    transparent
+  );
+}
+
+@utility bg-spotlight-glow {
+  background: radial-gradient(
+    34rem circle at var(--spot-x, 75%) var(--spot-y, 20%),
+    color-mix(in oklab, var(--accent) 12%, transparent),
+    transparent 60%
+  );
 }

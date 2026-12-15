@@ -25,7 +25,7 @@ export function ThemeToggle() {
           ? `Switch to ${isDark ? 'light' : 'dark'} theme`
           : 'Toggle theme'
       }
-      className='inline-flex size-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:text-fg'
+      className='inline-flex size-9 items-center justify-center rounded-lg border border-border-strong text-muted transition-colors hover:text-fg'
     >
       {mounted ? isDark ? <FiSun /> : <FiMoon /> : <span className='size-4' />}
     </button>

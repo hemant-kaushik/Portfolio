@@ -31,7 +31,11 @@
 
 ## Swap / add a resume
 
-Put PDFs in `public/resume/` and reference them in `profile.ts`. Remove the phone number from any PDF published on the site.
+The site serves `public/resume/Hemant-Kaushik-CV.pdf` (set in `profile.resume`). To update it, replace that file with a new export **with the phone number removed**, keeping the file name.
+
+## Highlight a metric
+
+Wrap it in double asterisks in `experience.ts`, e.g. `reducing errors by **~60%**`. It renders in the accent colour.
 
 ## Reorder or hide a section
 

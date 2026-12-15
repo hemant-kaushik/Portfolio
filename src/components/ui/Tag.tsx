@@ -5,7 +5,7 @@ export function Tag({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border border-border px-2.5 py-0.5 font-mono text-xs text-muted',
+        'inline-flex items-center rounded-md border border-border px-2.5 py-1 font-mono text-xs text-muted',
         className
       )}
       {...props}

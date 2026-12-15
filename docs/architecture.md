@@ -1,6 +1,6 @@
 # Architecture
 
-> Implemented in Phase 1 (`P-10`). Items marked *(later)* arrive in later phases.
+> Implemented in Phase 1 (`P-10`). Items marked _(later)_ arrive in later phases.
 
 ## Principles
 
@@ -19,7 +19,7 @@ src/
     icon.svg                # favicon
     page.tsx                # renders sections from config/sections.ts
     work/[slug]/page.tsx    # MDX case-study pages (later: P-12)
-    api/contact/route.ts    # contact form → Resend (later: P-11)
+    api/contact/route.ts    # contact form → Resend (validation, honeypot, rate limit)
     sitemap.ts, robots.ts   # not-found.tsx later (P-13)
   content/
     profile.ts              # name, headline, bio, location, socials, resume links
@@ -35,6 +35,7 @@ src/
     types.ts                # shared content types
   sections/
     Hero.tsx  About.tsx  Experience.tsx  Skills.tsx  Education.tsx  Contact.tsx  (Work.tsx later)
+    contact/ContactForm.tsx # client form used by Contact
     index.ts                # id → component map
   components/
     ui/                     # Button, Card, Tag, Badge, Section, Container, BentoTile/BentoGrid, Reveal, ThemeToggle
@@ -43,13 +44,13 @@ src/
   config/
     site.ts                 # site URL, title template, OG defaults
     sections.ts             # ordered list of enabled sections
-  lib/                      # cn() helper; mdx loader later
+  lib/                      # cn(), Emphasis (**metric** highlighting), contact validation; mdx loader later
   assets/                   # profile.webp
   styles/
     globals.css             # Tailwind import + @theme tokens
 public/
   work/<slug>/              # project screenshots
-  resume/                   # CV PDFs
+  resume/                   # Hemant-Kaushik-CV.pdf (FS+AI, no phone)
 ```
 
 ## Section registry
@@ -90,4 +91,4 @@ The Work section and `/work/[slug]` routes are generated from these files.
 
 - Content is imported at build time; no CMS, no runtime fetching.
 - Theme: class-based dark/light, persisted in `localStorage`, no flash on load.
-- Contact form: client form → `POST /api/contact` → Resend → Hemant's inbox. Validates input and rate-limits.
+- Contact form: client form → `POST /api/contact` → Resend REST API → Hemant's inbox. Shared validation in `lib/contact.ts`, hidden honeypot field, 5 messages / 10 min per IP. Env vars are listed in `.env.example`.

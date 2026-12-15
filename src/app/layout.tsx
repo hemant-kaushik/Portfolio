@@ -1,23 +1,24 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
+import { Spotlight } from '@/components/layout/Spotlight';
+import { profile } from '@/content/profile';
+import { sectionCopy } from '@/content/sections';
 import { navItems } from '@/config/sections';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/cn';
 import '@/styles/globals.css';
 import { Providers } from './providers';
 
-const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
-const geistMono = Geist_Mono({
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  variable: '--font-geist-mono',
+  variable: '--font-inter-tight',
 });
-const instrumentSerif = Instrument_Serif({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-instrument-serif',
+  variable: '--font-jetbrains-mono',
 });
 
 export const metadata: Metadata = {
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0b' },
-    { media: '(prefers-color-scheme: light)', color: '#fafaf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0d17' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f6f2' },
   ],
 };
 
@@ -53,22 +54,26 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang='en'
       suppressHydrationWarning
-      className={cn(
-        geistSans.variable,
-        geistMono.variable,
-        instrumentSerif.variable
-      )}
+      className={cn(interTight.variable, jetbrainsMono.variable)}
     >
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before hydration. */}
       <body suppressHydrationWarning>
         <Providers>
+          <Spotlight />
           <a
             href='#main'
             className='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg'
           >
             Skip to content
           </a>
-          <Navbar brand={siteConfig.name} items={items} />
+          <Navbar
+            brand={siteConfig.name}
+            resume={{
+              href: profile.resume.href,
+              label: sectionCopy.nav.resume,
+            }}
+            items={items}
+          />
           <main id='main'>{children}</main>
           <Footer items={items} />
         </Providers>

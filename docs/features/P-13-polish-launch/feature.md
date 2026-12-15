@@ -3,10 +3,13 @@
 **Phase:** 4 · **Branch:** `P-13` · **Status:** ⬜ not started
 
 ## Goal
+
 Add the signature interactions, hit quality targets, and launch.
 
 ## Scope
+
 **In scope**
+
 - Motion system (staggered reveals, reduced-motion safe), smooth scroll, scroll-spy nav, card spotlight
 - ⌘K command palette (sections, projects, copy email, download CV, toggle theme)
 - Role switch: Full-Stack · Backend+AI · Full-Stack+AI → reorders highlights, serves matching CV
@@ -15,9 +18,11 @@ Add the signature interactions, hit quality targets, and launch.
 - Off-repo checklist: GitHub READMEs (hireloop etc.), archive practice repos, rename repo, LinkedIn sync
 
 **Out of scope**
+
 - AI chat (decided against)
 
 ## Tasks
+
 - [ ] Motion + smooth scroll + scroll-spy
 - [ ] Spotlight cards
 - [ ] ⌘K palette (keyboard + mobile trigger)
@@ -28,6 +33,7 @@ Add the signature interactions, hit quality targets, and launch.
 - [ ] Off-repo checklist
 
 ## Acceptance criteria
+
 - [ ] lint + build pass
 - [ ] Lighthouse ≥ 95 performance/accessibility/best-practices/SEO on mobile
 - [ ] Full keyboard navigation incl. palette
@@ -35,4 +41,5 @@ Add the signature interactions, hit quality targets, and launch.
 - [ ] Production URL shared in README and GitHub profile
 
 ## Inputs needed
+
 - Confirmation of the three CV PDFs for the role switch

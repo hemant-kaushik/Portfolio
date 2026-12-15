@@ -5,7 +5,7 @@ Source of truth for scope and status: [`docs/plan.md`](docs/plan.md). Read it be
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind v4 + Framer Motion + next-themes, deployed on Vercel (`*.vercel.app`, no custom domain). MDX arrives in Phase 3.
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind v4 + Framer Motion + next-themes, deployed on Vercel at https://hemant-kaushik.vercel.app (no custom domain; `main` deploys to production, other branches get preview URLs). MDX arrives in Phase 3.
 
 ## Commands
 
