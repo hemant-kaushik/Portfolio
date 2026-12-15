@@ -5,14 +5,15 @@ Source of truth for scope and status: [`docs/plan.md`](docs/plan.md). Read it be
 
 ## Stack
 
-- **Current (until Phase 1 is done):** React 19 + Vite + TypeScript + Tailwind v4 + Framer Motion
-- **Target:** Next.js (App Router) + TypeScript + Tailwind v4 + Framer Motion + MDX, deployed on Vercel (`*.vercel.app`, no custom domain)
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind v4 + Framer Motion + next-themes, deployed on Vercel (`*.vercel.app`, no custom domain). MDX arrives in Phase 3.
 
 ## Commands
 
 ```bash
-npm run dev      # local dev server
-npm run build    # type-check + production build — must pass before a phase is done
+npm run dev      # local dev server (http://localhost:3000)
+npm run build    # type-check + production build
+npm run start    # serve the production build
+npm run format   # Prettier — must pass before a phase is done
 npm run lint     # ESLint — must pass with 0 errors before a phase is done
 ```
 
@@ -26,7 +27,7 @@ npm run lint     # ESLint — must pass with 0 errors before a phase is done
 
 Never commit or push unless the user asks. Never commit `package-lock.json` changes unrelated to the current phase.
 
-## Architecture rules (apply from Phase 1 onward)
+## Architecture rules
 
 See [`docs/architecture.md`](docs/architecture.md) for detail.
 

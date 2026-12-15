@@ -1,10 +1,14 @@
 # Content Guide
 
-> How to change what the site says without touching components. Applies once Phase 1 (`P-9`) is done.
+> How to change what the site says without touching components.
 
 ## Edit profile, bio, links
 
 `src/content/profile.ts` — name, headline, short pitch, bio, location, email, GitHub, LinkedIn, resume files.
+
+## Edit section headings
+
+`src/content/sections.ts` — eyebrow, title and short copy for each section, plus the hero button labels.
 
 ## Edit experience / skills / education
 
